@@ -268,5 +268,5 @@ Never commit real secret values or `.env` files.
 **Ankit Nain**
 
 - [GitHub](https://github.com/Ankit522coder)
-- LinkedIn: (https://www.linkedin.com/feed/foryou/)
-- Email: (sagarnain18131421@gmail.com)
+- [LinkedIn](https://www.linkedin.com/feed/foryou/)
+- [Email](sagarnain18131421@gmail.com)
