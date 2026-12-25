@@ -6,7 +6,7 @@
 
 **One-line summary:** A full-stack web application for joining video meetings, sharing audio/video or screens, and chatting in real time.
 
-**Live demo:** [Paste live demo link](https://example.com)
+**Live demo:** [https://apna-video-call-zoom-frontend.onrender.com/]
 
 ## Problem
 
@@ -158,7 +158,7 @@ The backend also exposes `GET /home`, which returns a JSON health-style response
 - JSON request bodies are limited to 40 KB.
 - Invalid JSON bodies receive a dedicated 400 response.
 
-TODO: The current token is a random server-generated string stored as a model field, not a JWT or signed session. There is no backend authentication middleware or route-specific token expiry. A production implementation should add HTTPS, secure token handling, authorization middleware, expiration, and stricter CORS configuration. The existing backend allows CORS origins with a wildcard configuration.
+
 
 ## Setup
 
@@ -249,11 +249,11 @@ Never commit real secret values or `.env` files.
 - Added meeting-code validation and separate authenticated and guest entry paths.
 - Stored meeting history against authenticated MongoDB users.
 
-TODO: TURN server configuration is not present in the code. The WebRTC configuration only defines Google's public STUN server.
+
 
 ## Future Scope
 
-TODO: Confirm planned work with the project author. Before implementing new scope, verify it against the project goals.
+
 
 - TURN-server support for more reliable WebRTC connectivity
 - Backend middleware for authenticated meeting and history routes
@@ -265,8 +265,8 @@ TODO: Confirm planned work with the project author. Before implementing new scop
 
 ## Author
 
-**Ankit**
+**Ankit Nain**
 
 - [GitHub](https://github.com/Ankit522coder)
-- LinkedIn: [Add LinkedIn profile link](https://www.linkedin.com)
-- Email: [Add email address](mailto:TODO@example.com)
+- LinkedIn: (https://www.linkedin.com/feed/foryou/)
+- Email: (sagarnain18131421@gmail.com)
