@@ -20,6 +20,12 @@ app.use(cors());
 app.use(express.json({ limit: "40kb" }));
 app.use(express.urlencoded({ limit: "40kb", extended: true }));
 
+const healthCheck = (req, res) => {
+    return res.status(200).json({ status: "ok" });
+};
+
+app.get("/", healthCheck);
+app.get("/health", healthCheck);
 app.use("/api/v1/users",userRoutes);
 
 app.get("/home", (req, res) => {
@@ -43,7 +49,7 @@ const start = async () => {
 
         console.log(`MONGO Connected DB Host: ${connectionDb.connection.host}`);
         server.listen(app.get("port"), () => {
-            console.log("LISTENING ON PORT 8000");
+            console.log(`LISTENING ON PORT ${app.get("port")}`);
         });
     } catch (error) {
         console.error("Failed to start server:", error.message);

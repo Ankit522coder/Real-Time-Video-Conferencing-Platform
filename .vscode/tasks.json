@@ -1,0 +1,178 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "update-resume-pdf",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_update.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "replace-original-resume",
+			"type": "shell",
+			"command": "Copy-Item",
+			"args": [
+				"-Force",
+				"f:\\Ankit\\Ankit_Resume_Updated (1)_updated.pdf",
+				"f:\\Ankit\\Ankit_Resume_Updated (1).pdf"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "verify-resume-pdf",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"-c",
+				"import fitz, json; doc=fitz.open(r'F:\\Ankit\\Ankit_Resume_Updated (1).pdf'); print(json.dumps({'pages': doc.page_count, 'has_project': 'Apna Video Call Zoom' in ''.join(page.get_text('text') for page in doc), 'has_github': 'github.com/Ankit522coder/Apna-video-call-Zoom-' in ''.join(page.get_text('text') for page in doc)}, ensure_ascii=False))"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "verify-resume-script",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_verify.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "cleanup-resume-temp-files",
+			"type": "shell",
+			"command": "Remove-Item",
+			"args": [
+				"-Force",
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_update.py",
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_update.ps1",
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_verify.py",
+				"f:\\Ankit\\Ankit_Resume_Updated (1)_updated.pdf"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "cleanup-resume-temp-files-2",
+			"type": "shell",
+			"command": "Remove-Item -Force -LiteralPath @('f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_update.py','f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_update.ps1','f:\\Devlopment\\ZOOM CLONE\\.tmp_resume_verify.py','f:\\Ankit\\Ankit_Resume_Updated (1)_updated.pdf')",
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "restore-resume-original",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_undo_resume.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "uninstall-pymupdf",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"-m",
+				"pip",
+				"uninstall",
+				"-y",
+				"pymupdf"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "check-pdf-tools",
+			"type": "shell",
+			"command": "where.exe",
+			"args": [
+				"mutool",
+				"pdftk",
+				"ghostscript",
+				"gswin64c",
+				"qpdf"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "check-python-launchers",
+			"type": "shell",
+			"command": "where.exe",
+			"args": [
+				"python",
+				"py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "restore-resume-original-fixed",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_undo_resume.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "verify-restored-resume",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"-c",
+				"import fitz; doc=fitz.open(r'F:\\Ankit\\Ankit_Resume_Updated (1).pdf'); text=''.join(page.get_text('text') for page in doc); print({'pages': doc.page_count, 'has_project': 'Apna Video Call Zoom' in text, 'has_github': 'github.com/Ankit522coder/Apna-video-call-Zoom-' in text})"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "uninstall-pymupdf-again",
+			"type": "shell",
+			"command": "C:/Python313/python.exe",
+			"args": [
+				"-m",
+				"pip",
+				"uninstall",
+				"-y",
+				"pymupdf"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		},
+		{
+			"label": "cleanup-undo-script",
+			"type": "shell",
+			"command": "Remove-Item",
+			"args": [
+				"-Force",
+				"f:\\Devlopment\\ZOOM CLONE\\.tmp_undo_resume.py"
+			],
+			"isBackground": false,
+			"problemMatcher": [],
+			"group": "none"
+		}
+	]
+}
